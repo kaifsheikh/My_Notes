@@ -427,3 +427,6 @@ print(s.min())   # Sab se choti value (10)
 print(s.count()) # Khali jagah (None) ke ilawa total kitne items hain (4)
 
 ```
+
+## Series Examples:
+

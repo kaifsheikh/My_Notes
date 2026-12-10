@@ -1,0 +1,203 @@
+
+import pandas as pd
+
+# =================================
+# 1. CSV FILE LOAD KARNA
+# =================================
+
+df = pd.read_csv("bank_transactions_practice.csv")
+
+print("\n--- BANK TRANSACTION DATA ---")
+print(df.head())
+
+# =================================
+# 2. SERIES BANANA
+# =================================
+
+amounts = df["amount_pkr"]
+
+print("\n--- TRANSACTION AMOUNTS ---")
+print(amounts)
+
+# =================================
+# 3. TOTAL TRANSACTIONS
+# =================================
+
+print("\n--- TOTAL TRANSACTIONS ---")
+
+print("Total Transactions:", amounts.count())
+
+# =================================
+# 4. TOTAL TRANSACTION AMOUNT
+# =================================
+
+print("\n--- TOTAL AMOUNT ---")
+
+print("Total Amount:", amounts.sum())
+
+# =================================
+# 5. AVERAGE TRANSACTION
+# =================================
+
+print("\n--- AVERAGE TRANSACTION ---")
+
+print("Average:", amounts.mean())
+
+# =================================
+# 6. HIGHEST TRANSACTION
+# =================================
+
+print("\n--- HIGHEST TRANSACTION ---")
+
+print("Highest Amount:", amounts.max())
+
+print("Transaction ID:", amounts.idxmax())
+
+# =================================
+# 7. LOWEST TRANSACTION
+# =================================
+
+print("\n--- LOWEST TRANSACTION ---")
+
+print("Lowest Amount:", amounts.min())
+
+print("Transaction ID:", amounts.idxmin())
+
+# =================================
+# 8. TRANSACTIONS ABOVE 50,000
+# =================================
+
+print("\n--- HIGH VALUE TRANSACTIONS ---")
+
+high_transactions = amounts[amounts > 50000]
+
+print(high_transactions)
+
+# =================================
+# 9. TOP 5 TRANSACTIONS
+# =================================
+
+print("\n--- TOP 5 TRANSACTIONS ---")
+
+print(amounts.nlargest(5))
+
+# =================================
+# 10. TRANSACTIONS SORT KARNA
+# =================================
+
+print("\n--- SORTED TRANSACTIONS ---")
+
+print(amounts.sort_values(ascending=False))
+
+# =================================
+# 11. CUSTOMER TRANSACTION ANALYSIS
+# =================================
+
+print("\n--- CUSTOMER ANALYSIS ---")
+
+customer_amounts = df.groupby("customer_id")["amount_pkr"].sum()
+
+print(customer_amounts)
+
+# Highest spending customer
+
+print("\nHighest Spending Customer:")
+print(customer_amounts.idxmax())
+
+# =================================
+# 12. CITY WISE TRANSACTION ANALYSIS
+# =================================
+
+print("\n--- CITY ANALYSIS ---")
+
+city_amounts = df.groupby("city")["amount_pkr"].sum()
+
+print(city_amounts)
+
+# City with highest transactions
+
+print("\nTop City:")
+print(city_amounts.idxmax())
+
+# =================================
+# 13. CATEGORY WISE ANALYSIS
+# =================================
+
+print("\n--- CATEGORY ANALYSIS ---")
+
+category_amounts = df.groupby("category")["amount_pkr"].sum()
+
+print(category_amounts)
+
+# Highest spending category
+
+print("\nTop Category:")
+print(category_amounts.idxmax())
+
+# =================================
+# 14. SUCCESS TRANSACTIONS
+# =================================
+
+print("\n--- SUCCESS TRANSACTIONS ---")
+
+success = df[df["status"] == "SUCCESS"]
+
+print(success)
+
+print("Successful Transactions:", len(success))
+
+# =================================
+# 15. REVIEW TRANSACTIONS
+# =================================
+
+print("\n--- REVIEW TRANSACTIONS ---")
+
+review = df[df["status"] == "REVIEW"]
+
+print(review)
+
+print("Review Transactions:", len(review))
+
+# =================================
+# 16. MISSING VALUES CHECK
+# =================================
+
+print("\n--- MISSING VALUES ---")
+
+print(df.isnull().sum())
+
+# =================================
+# 17. PROCESSING FEE
+# =================================
+
+print("\n--- PROCESSING FEE ---")
+
+processing_fee = amounts * 0.02
+
+print(processing_fee)
+
+print("Total Processing Fee:", processing_fee.sum())
+
+# =================================
+# 18. PERCENTAGE ANALYSIS
+# =================================
+
+print("\n--- TRANSACTION PERCENTAGE ---")
+
+percentage = (amounts / amounts.sum()) * 100
+
+print(percentage)
+
+# =================================
+# 19. SAVE REPORT
+# =================================
+
+print("\n--- EXPORT REPORT ---")
+
+high_transactions.to_csv(
+    "high_transactions_report.csv"
+)
+
+print("Report saved successfully!")
+
+print("\n========== ANALYSIS COMPLETED ==========")
