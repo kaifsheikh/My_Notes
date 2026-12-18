@@ -82,6 +82,80 @@ Dono same machine pe run kar rahe hain, lekin ek doosre se bilkul alag. tu isliy
 | Version | Define hota hai              | Use hota hai           |
 | State   | Static                       | Running / Stopped      |
 
-# Docker Commands
-1. `docker pull <image_name>`
-2. `docker run -it <image_name> /bin/bash`
+---
+
+# **Image and Container Conclsion**
+
+Socho tum ek ghar banana chahte ho.
+
+**Image = Ghar ka blueprint / naqsha**
+
+Blueprint mein likha hota hai:
+
+- Ghar kaisa hoga.
+- Kitne rooms honge.
+- Kahan kitchen hoga.
+- Kahan bathroom hoga.
+
+Lekin blueprint khud ghar nahi hota. Woh sirf ghar banane ka design hai.
+
+**Container = Asal bana hua ghar**
+
+Blueprint ko use karke tum actual ghar bana lete ho. Ab us ghar mein log reh sakte hain aur kaam ho sakta hai.
+
+Docker mein bhi bilkul yahi concept hai:
+
+| Real life         | Docker            |
+| ----------------- | ----------------- |
+| Ghar ka blueprint | Image             |
+| Bana hua ghar     | Container         |
+| Ghar ka samaan    | Container ka data |
+| Store room        | Volume            |
+
+## **2. Ab Hermes ka example samjho**
+
+Maan lo tum Hermes AI chalana chahte ho.
+
+**Step 1: Image download karna**
+
+**Hermes Docker Image**
+
+Blueprint
+
+Ismein Hermes run karne ke liye required software aur instructions hoti hain.
+
+**Step 2: Image se container banana**
+
+**Hermes Container**
+
+Running
+
+Ab Hermes actual mein run ho raha hai. Tum uske andar commands execute kar sakte ho aur application use kar sakte ho.
+
+**Step 3: Data save karna**
+
+**Hermes Volume**
+
+Hermes ki memory, settings aur important files ko container ke bahar permanently save rakhega.
+
+## **3. Sabse important difference**
+
+Ek image se tum multiple containers bana sakte ho.
+
+**One Hermes Image**
+
+**Container A** - Hermes test
+
+**Container B** - Hermes experiment
+
+Dono containers ek hi image se bane ho sakte hain, lekin dono ki running state aur writable data alag hota hai.
+
+## **4. Ek aur zaroori baat**
+
+- Image delete karna aur container delete karna alag actions hain.
+- Container stop karne se woh delete nahi hota.
+- Container delete karne se uska persistent volume automatically delete hona zaroori nahi.
+- Ek container ke andar changes karne se original image change nahi hoti.
+
+---
+

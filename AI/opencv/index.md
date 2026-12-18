@@ -177,3 +177,55 @@ Kya aap chahenge ke main in mein se **koi ek project** step-by-step detail mein 
 - **Face Detection with Webcam**
 - **Hand Gesture Volume Control**
 - **Document Scanner**
+
+---
+
+## **Python ki best image editing libraries**
+
+**1. Pillow (PIL)**
+
+Easy to use
+
+- Image crop, resize, rotate.
+- Brightness, contrast, filters.
+- Text aur shapes draw karna.
+- Different image formats support.
+
+Professional image manipulation ke liye useful.
+
+**2. Scikit-image**
+
+- Advanced image processing.
+- Image segmentation.
+- Noise removal.
+- Edge detection.
+- Image analysis.
+
+Scientific aur research-based image processing ke liye useful.
+
+**3. Wand (ImageMagick)**
+
+- Advanced image effects.
+- Image composition.
+- Formats convert karna.
+- Text aur watermark.
+- Batch image processing.
+
+Complex image manipulation ke liye useful.
+
+**4. NumPy**
+
+- Pixel-level manipulation.
+- Color channels change karna.
+- Mathematical image operations.
+- Custom filters banana.
+
+Image processing ki mathematical foundation.
+
+**5. rembg**
+
+- AI-based background removal.
+- Image se background separate karna.
+- Transparent background create karna.
+
+Product photography aur background removal ke liye useful.

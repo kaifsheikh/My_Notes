@@ -246,3 +246,267 @@ cv2.waitKey(0)
 
 ---
 
+## **2. Image Flip (Image ko Ulta Karna)**
+### **Types of Flip:**
+
+1. **Horizontal Flip:** Image left se right reverse hoti hai.
+2. **Vertical Flip:** Image upside down ho jati hai.
+3. **Both:** Image horizontal aur vertical dono directions mein flip hoti hai.
+
+### **Example:**
+
+```py
+import cv2
+
+image = cv2.imread('image1.png')
+
+# Horizontal Flip
+horizontal = cv2.flip(image, 1)
+
+# Vertical Flip
+vertical = cv2.flip(image, 0)
+
+# Both Horizontal and Vertical
+both = cv2.flip(image, -1)
+
+cv2.imshow('Original Image', image)
+cv2.imshow('Horizontal Flip', horizontal)
+cv2.imshow('Vertical Flip', vertical)
+cv2.imshow('Both Flip', both)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+**Important Parameters:**
+
+| Value | Meaning         |
+| ----- | --------------- |
+| `1`   | Horizontal Flip |
+| `0`   | Vertical Flip   |
+| `-1`  | Both directions |
+
+## **3. Image Brightness**
+
+### **Example:**
+
+```py
+import cv2
+
+image = cv2.imread('image1.png')
+
+# Brightness increase karne ke liye 50 add kiya
+bright_image = cv2.convertScaleAbs(image, alpha=1, beta=50)
+
+# Brightness decrease karne ke liye 50 subtract kiya
+dark_image = cv2.convertScaleAbs(image, alpha=1, beta=-50)
+
+cv2.imshow('Original Image', image)
+cv2.imshow('Bright Image', bright_image)
+cv2.imshow('Dark Image', dark_image)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+**Parameters:**
+
+`cv2.convertScaleAbs(image, alpha, beta)`
+
+- `image` = Original image.
+- `alpha` = Contrast adjust karta hai.
+- `beta` = Brightness adjust karta hai.
+
+## **4. Image Contrast (Image ka Contrast Adjust Karna)**
+
+### **Example:**
+
+```py
+import cv2
+
+image = cv2.imread('image1.png')
+
+# Contrast increase
+high_contrast = cv2.convertScaleAbs(image, alpha=2, beta=0)
+
+# Contrast decrease
+low_contrast = cv2.convertScaleAbs(image, alpha=0.5, beta=0)
+
+cv2.imshow('Original', image)
+cv2.imshow('High Contrast', high_contrast)
+cv2.imshow('Low Contrast', low_contrast)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+**Important:**
+
+- `alpha = 1` means original contrast.
+- `alpha > 1` means contrast increase.
+- `0 < alpha < 1` means contrast decrease.
+
+## **6. Image Color Channels (BGR, RGB)**
+
+Yeh concept bohot important hai.
+
+Computer ke andar color image 3 different channels se mil kar banti hai:
+
+1. Blue
+2. Green
+3. Red
+
+Iska matlab:
+
+- Blue = First channel
+- Green = Second channel
+- Red = Third channel
+
+### **Example:**
+
+```py
+import cv2
+
+image = cv2.imread('image1.png')
+
+# Blue channel extract kiya
+blue = image[:, :, 0]
+
+# Green channel extract kiya
+green = image[:, :, 1]
+
+# Red channel extract kiya
+red = image[:, :, 2]
+
+cv2.imshow('Original Image', image)
+cv2.imshow('Blue Channel', blue)
+cv2.imshow('Green Channel', green)
+cv2.imshow('Red Channel', red)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+## **9. Contours (Object ki Boundary Find Karna)**
+
+### **Example:**
+
+```py
+import cv2
+
+image = cv2.imread('image1.png')
+
+# Grayscale conversion
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Threshold apply kiya
+ret, thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+
+# Contours find kiye
+contours, hierarchy = cv2.findContours(
+    thresh,
+    cv2.RETR_EXTERNAL,
+    cv2.CHAIN_APPROX_SIMPLE
+)
+
+# Original image par contours draw kiye
+cv2.drawContours(image, contours, -1, (0, 255, 0), 3)
+
+cv2.imshow('Detected Contours', image)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+## **10. Image Masking (Image ka Specific Area Select Karna)**
+
+Masking ka matlab image ke kisi specific area ko select karna aur baqi area ko ignore karna hai.
+
+### **Example:**
+
+```py
+import cv2
+import numpy as np
+
+image = cv2.imread('image1.png')
+
+# Black mask create kiya
+mask = np.zeros(image.shape[:2], dtype=np.uint8)
+
+# Mask mein aik white circle banaya
+# Sirf circle wala area select hoga
+cv2.circle(mask, (200, 200), 100, 255, -1)
+
+# Original image par mask apply kiya
+result = cv2.bitwise_and(image, image, mask=mask)
+
+cv2.imshow('Original Image', image)
+cv2.imshow('Mask', mask)
+cv2.imshow('Masked Result', result)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+## **12. Image Morphological Operations**
+
+### **Example:**
+
+```py
+import cv2
+import numpy as np
+
+image = cv2.imread('image1.png')
+
+# Grayscale conversion
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Binary threshold
+ret, thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+
+# Kernel create kiya
+kernel = np.ones((5, 5), np.uint8)
+
+# Erosion
+erosion = cv2.erode(thresh, kernel, iterations=1)
+
+# Dilation
+dilation = cv2.dilate(thresh, kernel, iterations=1)
+
+# Opening
+opening = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
+
+# Closing
+closing = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, kernel)
+
+cv2.imshow('Original Threshold', thresh)
+cv2.imshow('Erosion', erosion)
+cv2.imshow('Dilation', dilation)
+cv2.imshow('Opening', opening)
+cv2.imshow('Closing', closing)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+## **13. Save Processed Image**
+
+Jab hum image par processing karte hain toh aksar humein final result ko computer mein save karna hota hai.
+
+Iske liye `cv2.imwrite()` use hota hai.
+
+### **Example:**
+
+```py
+import cv2
+
+image = cv2.imread('img1.png')
+
+# Image grayscale ki
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Processed image save ki
+cv2.imwrite('gray_image.png', gray)
+
+print('Image successfully saved!')
+```
