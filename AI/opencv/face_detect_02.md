@@ -51,6 +51,14 @@
 
 6. `maxSize` Maximum face size limit. Isse bade faces ignore honge. Jab aap jaante hain ki frame mein koi bahut bada face nahi aane waala, tab CPU bachane ke liye use karte hain.
 
+# Package Installation:
+
+```bash
+py -m pip install opencv-contrib-python
+```
+
+---
+
 ```py
 import cv2
 
@@ -97,6 +105,97 @@ cv2.destroyAllWindows()
 
 ---
 
+## Example 02:
+
+```py
+
+import cv2
+import os
+
+# 1. Image path
+image_path = "image.png"
+
+# 2. Check whether image exists
+if not os.path.exists(image_path):
+    print("Error: Image file not found!")
+    exit()
+
+# 3. Read image
+img = cv2.imread(image_path)
+
+if img is None:
+    print("Error: Unable to read image!")
+    exit()
+
+# 4. Convert image into grayscale
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 5. Load Haar Cascade
+cascade_path = (
+    cv2.data.haarcascades +
+    "haarcascade_frontalface_default.xml"
+)
+
+face_cascade = cv2.CascadeClassifier(cascade_path)
+
+# 6. Check cascade loading
+if face_cascade.empty():
+    print("Error: Haar Cascade XML not loaded!")
+    exit()
+
+# 7. Improve image contrast
+gray = cv2.equalizeHist(gray)
+
+# 8. Detect faces
+faces = face_cascade.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=5,
+    minSize=(40, 40)
+)
+
+# 9. Draw rectangle around detected faces
+for (x, y, w, h) in faces:
+
+    cv2.rectangle(
+        img,
+        (x, y),
+        (x + w, y + h),
+        (0, 255, 0),
+        2
+    )
+
+    # Face label
+    cv2.putText(
+        img,
+        "Face",
+        (x, y - 10),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.7,
+        (0, 255, 0),
+        2
+    )
+
+# 10. Display detection count
+print(f"Total Faces Detected: {len(faces)}")
+
+# 11. Display result
+cv2.imshow("Face Detection", img)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+---
+
+
+## Example 03:
+
+```py
+
+```
+
+---
 # DNN based Face Detector: (Modern & Powerful)
 1. **Haar Cascade (Purana Tarika)**: Pehle se diye gaye rules par kaam karta hai, is liye andhere, mask ya side face mein aksar face detect nahi kar pata.
 
